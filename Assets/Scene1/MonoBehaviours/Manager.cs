@@ -54,12 +54,18 @@ namespace Scene1.MonoBehaviours
             }
         }
         
-        public void OnClueSourceClicked(FragmentData clue)
+        public void OnClue1SourceClicked(FragmentData clue)
         {
-            Debug.Log("OnClueSourceClicked: Disabling clues and starting dialog");
+            Debug.Log("OnClue1SourceClicked: Disabling clues and starting dialog");
             dialogController.StartDialog(script.otherText, clue);
         }
-
+        
+        public void OnClue2SourceClicked(FragmentData clue)
+        {
+            Debug.Log("OnClue2SourceClicked: Disabling clues and starting dialog");
+            dialogController.StartDialog(script.sylvieInterview, clue);
+        }
+        
         public void MindPalaceButtonClicked()
         {
             Debug.Log("MindPalace button clicked");

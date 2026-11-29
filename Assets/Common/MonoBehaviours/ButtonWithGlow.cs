@@ -50,7 +50,10 @@ namespace Common.MonoBehaviours
 
             isBulkInteractable.Changed += SetInteractable;
             isInteractable.Changed += SetInteractable;
+        }
 
+        private void Start()
+        {
             SetInteractable();
         }
 
@@ -82,7 +85,7 @@ namespace Common.MonoBehaviours
         {
             if (hideWhenNotInteractable)
             {
-                Debug.Log("Hidable button visibility: " + value);
+                Debug.Log($"Button name: {name}: Hidable button visibility: " + value);
                 gameObject.SetActive(value);
             }
             button.interactable = value;

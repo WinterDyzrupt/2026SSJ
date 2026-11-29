@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Common.Data.Script
   intro: {fileID: 11400000, guid: 58c332f7ee845d24aabe055525f347f2, type: 2}
   otherText: {fileID: 11400000, guid: 642513454ab702f458b9198c8639d9ad, type: 2}
+  sylvieInterview: {fileID: 11400000, guid: a4b1fedfd165db44a9eef300138f6caf, type: 2}
   tutorial: {fileID: 11400000, guid: 00fcf9f4db44af7488f2d9e34eff8306, type: 2}

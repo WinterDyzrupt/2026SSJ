@@ -15,3 +15,5 @@ MonoBehaviour:
   refineMap:
   - input1: {fileID: 11400000, guid: 9500d345f4d43eb4b8b6a9158c574958, type: 2}
     output1: {fileID: 11400000, guid: 2fdcd5420d625834eb9a0c7132a3ddca, type: 2}
+  - input1: {fileID: 11400000, guid: 6e58cec7aac3e154193b8ca38974fc56, type: 2}
+    output1: {fileID: 11400000, guid: 3a3f8fb6b23183542b4d2b4677c65e0d, type: 2}
