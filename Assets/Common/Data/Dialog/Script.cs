@@ -7,6 +7,7 @@ namespace Common.Data.Dialog
     {
         public ScriptChunk intro;
         public ScriptChunk otherText;
+        public ScriptChunk sylvieInterview;
         public ScriptChunk tutorial;
     }
 }

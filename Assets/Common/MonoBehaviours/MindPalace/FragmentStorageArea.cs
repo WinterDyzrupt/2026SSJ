@@ -11,12 +11,10 @@ namespace Common.MonoBehaviours.MindPalace
         [SerializeField] private List<FragmentDropSlot> slots;
         [SerializeField] private GameObject fragmentPrefab;
         [SerializeField] private Transform fragmentParent;
-        [SerializeField] private FragmentDataListWrapper usedFragments;
-
         [Header("Wrappers")]
         [SerializeField] private FragmentDataListWrapper newFragmentsToAdd;
-        
-        [SerializeField] private List<FragmentData> initialFragments;
+        [SerializeField] private FragmentDataListWrapper currentFragments;
+        [SerializeField] private FragmentDataListWrapper usedFragments;
 
         /// <summary>
         /// Flag indicating whether this object's Start() has been called; this is important because if it has been
@@ -31,6 +29,8 @@ namespace Common.MonoBehaviours.MindPalace
             Debug.Assert(fragmentPrefab != null, "No fragment prefab assigned to the Fragment Storage Area.");
             Debug.Assert(fragmentParent != null, "No fragment parent assigned to the Fragment Storage Area.");
             Debug.Assert(newFragmentsToAdd != null, "No fragment to be added to the Fragment Storage Area.");
+            Debug.Assert(currentFragments != null, $"{nameof(currentFragments)} expected to be non-null.)");
+            Debug.Assert(usedFragments != null, $"{nameof(usedFragments)} expected to be non-null.");
             
             newFragmentsToAdd.NewFragmentAdded += AddNewFragment;
             // If we don't force an update, Canvas object don't have proper rect transform positions
@@ -86,6 +86,7 @@ namespace Common.MonoBehaviours.MindPalace
                 foreach (var newFragmentData in newFragmentsToAdd.GetElements())
                 {
                     AddNewFragmentCore(newFragmentData);
+                    currentFragments.Add(newFragmentData);
                 }
 
                 newFragmentsToAdd.Clear();
@@ -108,6 +109,7 @@ namespace Common.MonoBehaviours.MindPalace
             if (gameObject.activeInHierarchy)
             {
                 AddNewFragmentCore(newFragmentData);
+                currentFragments.Add(newFragmentData);
                 newFragmentsToAdd.Clear();
             }
             else
@@ -118,7 +120,7 @@ namespace Common.MonoBehaviours.MindPalace
         
         private void AddNewFragmentCore(FragmentData newFragmentData)
         {
-            Debug.Log("Adding new fragment: " + newFragmentData);
+            Debug.Log("New fragment in storage: " + newFragmentData);
             var availableSlot = slots.FirstOrDefault(x => !x.IsOccupied);
             if (!availableSlot)
             {

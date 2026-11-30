@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33e421ac900fb104d98d7a31d10369e9, type: 3}
   m_Name: Sylvie
   m_EditorClassIdentifier: Assembly-CSharp::Common.Data.Characters.Character
-  displayName: 
+  displayName: Sylvie
   color: {r: 1, g: 0, b: 1, a: 1}

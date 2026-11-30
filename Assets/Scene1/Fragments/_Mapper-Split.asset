@@ -19,3 +19,6 @@ MonoBehaviour:
   - input1: {fileID: 11400000, guid: 8066dbe8619b7d9458361ebe69c63771, type: 2}
     output1: {fileID: 11400000, guid: 80d36ae2c2d3a664bb99e61637985cec, type: 2}
     output2: {fileID: 11400000, guid: 604ff70afb1d06c4b988c88cfc214778, type: 2}
+  - input1: {fileID: 11400000, guid: 8e6fde6ed455c484095c0cbf854605ce, type: 2}
+    output1: {fileID: 11400000, guid: c306edfe2b58d054b9a815555709b552, type: 2}
+    output2: {fileID: 11400000, guid: 2a07439636611034caf9a42c1813a5e1, type: 2}

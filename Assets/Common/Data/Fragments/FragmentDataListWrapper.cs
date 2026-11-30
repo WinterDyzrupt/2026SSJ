@@ -17,7 +17,7 @@ namespace Common.Data.Fragments
 
         private void OnEnable()
         {
-            Debug.AssertFormat(isElementPresent != null, nameof(isElementPresent) + " expected to be non-null.");
+            Debug.AssertFormat(isElementPresent != null, nameof(isElementPresent) + " expected to be non-null (probably).");
             currentList = new();
         }
 
@@ -25,10 +25,10 @@ namespace Common.Data.Fragments
         {
             Debug.Assert(fragment != null, nameof(fragment) + " expected to be non-null.");
             
-            Debug.Log("Adding new fragment: " + fragment);
+            Debug.Log($"Wrapper name: {name}: Adding new fragment: " + fragment);
             currentList.Add(fragment);
             NewFragmentAdded?.Invoke(fragment);
-            isElementPresent.Set(true);
+            isElementPresent?.Set(true);
         }
 
         public void Add(List<FragmentData> fragments)
